@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Urusaja, web app untuk usaha kecil</title>
-<meta name="claude:search" content="Portofolio Urusaja berisi tujuh web app untuk usaha kecil dan komunitas: order jasa bersih rumah, kasir, laundry, arisan, kurir, barbershop, dan kedai kopi. Pengunjung memilih aplikasi, melihat pratinjau, mencoba demo, lalu bertanya lewat WhatsApp.">
+<meta name="claude:search" content="Portofolio Urusaja berisi sepuluh web app untuk usaha kecil dan komunitas: order jasa bersih rumah, kasir, laundry, arisan, kurir, barbershop, kedai kopi, keuangan, kas dusun, dan kasir es teh. Pengunjung memilih aplikasi, melihat pratinjau, mencoba demo, lalu bertanya lewat WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mute:#52607a;--line:#d5ddeb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -85,7 +85,10 @@ const apps=[
 ['arisan','Arisan Urusaja','#b0176b','Catatan arisan keluarga, teman, atau RT','Iuran dan giliran pemenang tercatat rapi.',['Tandai yang sudah bayar','Kocok pemenang dari yang belum menang','Pengingat dan pengumuman via WhatsApp'],['Hadiah putaran ini','Daftar anggota','Riwayat pemenang'],'Kocok pemenang'],
 ['gaspol','Gaspol','#1e3a75','Kurir, jastip, dan antar jemput','Untuk layanan antar di kota kecil, dengan estimasi ongkos.',['Tiga jenis layanan','Ongkos dihitung dari perkiraan jarak','Pesanan masuk ke WhatsApp'],['Mau pesan apa?','Perkiraan jarak','Data pemesan'],'Pesan lewat WhatsApp'],
 ['babershop','Potong Rapi','#8f1d2c','Booking untuk barbershop','Pelanggan pesan jadwal potong dulu, tinggal datang.',['Pilih layanan dan barber','Pilih tanggal dan jam','Booking dikirim ke WhatsApp'],['Pilih layanan','Pilih barber','Tanggal dan jam'],'Booking lewat WhatsApp'],
-['kedaikopi','Kopi Pojokan','#6b3f23','Pesan menu untuk kedai kopi','Pelanggan pesan dari meja atau dari rumah.',['Menu kopi, non-kopi, dan makanan','Makan di tempat atau ambil sendiri','Pesanan dikirim ke WhatsApp'],['Kopi','Non-kopi','Makanan'],'Kirim ke WhatsApp']];
+['kedaikopi','Kopi Pojokan','#6b3f23','Pesan menu untuk kedai kopi','Pelanggan pesan dari meja atau dari rumah.',['Menu kopi, non-kopi, dan makanan','Makan di tempat atau ambil sendiri','Pesanan dikirim ke WhatsApp'],['Kopi','Non-kopi','Makanan'],'Kirim ke WhatsApp'],
+['keuangan','Keuangan Urusaja','#0d4f55','Catatan keuangan sederhana','Catat uang masuk dan keluar, lalu lihat saldonya.',['Saldo dan ringkasan bulanan','Laporan bisa disalin','Data tersimpan di perangkat yang dipakai'],['Saldo','Masuk dan keluar','Laporan bulanan'],'Catat transaksi'],
+['kasdusun','Kas Dusun','#1f5a32','Buku kas untuk dusun atau RT','Bendahara mencatat kas dan membagikan laporannya ke warga.',['Saldo awal dan akhir per bulan','Laporan lewat WhatsApp','Cadangan bisa disalin dan dipulihkan'],['Saldo kas','Uang masuk','Uang keluar'],'Kirim laporan'],
+['esteh','Kasir Es Teh','#146c3c','Kasir untuk penjual es teh','Catat penjualan es teh dan pantau hasil hari ini.',['Tunai dan QRIS','Kembalian dihitung otomatis','Laporan harian bisa disalin'],['Pilih menu','Lihat pesanan','Pembayaran'],'Selesaikan']];
 const $=i=>document.getElementById(i);
 function show(n){
 const [slug,name,c,title,desc,feat,rows,cta]=apps[n];
