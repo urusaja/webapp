@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urusaja, web app untuk usaha kecil</title>
+<meta name="claude:search" content="Portofolio Urusaja berisi tujuh web app untuk usaha kecil dan komunitas: order jasa bersih rumah, kasir, laundry, arisan, kurir, barbershop, dan kedai kopi. Pengunjung memilih aplikasi, melihat pratinjau, mencoba demo, lalu bertanya lewat WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mute:#52607a;--line:#d5ddeb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1729;--card:#19243b;--ink:#eef2fa;--mute:#a7b3cb;--line:#2e3c5a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1729;--card:#19243b;--ink:#eef2fa;--mute:#a7b3cb;--line:#2e3c5a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 20px 48px}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:28px 0 12px;max-width:14em}
+h2{font-size:1.6rem;margin:56px 0 16px;line-height:1.3}
+p{color:var(--mute);max-width:36em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 14px}
+button{font:600 .95rem inherit;font-family:inherit;padding:10px 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.stage{background:var(--c);border-radius:24px;padding:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.stage h3{font-size:1.7rem;line-height:1.25}
+.stage,.stage p,.stage li{color:#fff}
+.stage ul{padding-left:18px;margin:14px 0 24px}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid #fff;color:#fff;margin:0 8px 8px 0}
+.btn.solid{background:#fff;color:#14213d}
+.phone{width:100%;max-width:240px;justify-self:center;background:#fff;color:#14213d;border:8px solid #14213d;border-radius:32px;padding:16px 12px}
+.phone b{display:block;color:var(--c);font-size:1.05rem;margin-bottom:8px}
+.phone div{display:flex;justify-content:space-between;gap:8px;border:1px solid #dde3ee;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:.82rem}
+.phone span{display:block;background:var(--c);color:#fff;text-align:center;border-radius:10px;padding:9px;font-weight:800;font-size:.85rem;margin-top:14px}
+ol{padding:0;list-style-position:inside;border-top:1px solid var(--line)}
+li{margin:2px 0}
+ol li{padding:14px 0;border-bottom:1px solid var(--line)}
+.end{margin-top:56px;background:var(--card);border-radius:24px;padding:32px}
+.end h2{margin-top:0}
+.end .btn{background:#12723f;border-color:#12723f;margin-top:18px}
+a:focus-visible,button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(max-width:700px){
+main{padding:16px 16px 32px}
+h1{font-size:2rem;margin-top:20px}
+h2{font-size:1.35rem;margin-top:40px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:20px}
+.tabs button{min-height:48px;padding:8px 10px;border-radius:12px;line-height:1.25}
+.tabs button:last-child:nth-child(odd){grid-column:1/-1}
+.stage{grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:20px;border-radius:18px}
+.stage h3{font-size:1.4rem}
+.btn{display:block;text-align:center;margin:0 0 10px}
+.phone{max-width:260px}
+.end{margin-top:40px;padding:22px 18px;border-radius:18px}
+}
+</style>
+</head>
+<body>
+<main>
+<strong>Urusaja</strong>
+<h1>Urusan usaha, urus aja dari HP.</h1>
+<p>Web app ringan untuk jasa lokal, warung, dan komunitas. Dibuka lewat link, tanpa perlu pasang aplikasi. Pilih yang cocok dan coba langsung.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Pilih aplikasi"></div>
+<section class="stage" id="stage" aria-live="polite">
+<div><h3 id="name"></h3><p id="desc"></p><ul id="feat"></ul>
+<a class="btn solid" id="demo" target="_blank" rel="noopener">Coba demo</a><a class="btn" id="ask" target="_blank" rel="noopener">Tanya lewat WhatsApp</a></div>
+<div class="phone" id="phone" aria-label="Ilustrasi tampilan aplikasi"></div>
+</section>
+<h2>Cara punya versi usahamu</h2>
+<ol>
+<li>Coba demo yang paling mirip dengan usahamu.</li>
+<li>Kirim nama usaha, daftar layanan atau produk, harga, dan nomor WhatsApp.</li>
+<li>Kami sesuaikan, kamu cek hasilnya, lalu link siap dibagikan ke pelanggan.</li>
+</ol>
+<section class="end">
+<h2>Usahamu belum ada di daftar?</h2>
+<p>Ceritakan alur pesanan atau pencatatanmu. Kita bahas apa yang bisa dibuat.</p>
+<a class="btn" id="custom" target="_blank" rel="noopener">Ceritakan kebutuhanmu</a>
+</section>
+</main>
+<script>
+// Nomor WhatsApp, format 62...
+const WA='6285788842336';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const apps=[
+['bersih','Bersih Kilat','#12723f','Order jasa bersih rumah','Pelanggan pilih layanan, lihat estimasi harga, lalu pesan lewat WhatsApp.',['Estimasi harga di depan','Pilih tanggal dan jam','Cocok untuk tujuan iklan Meta'],['Pilih layanan','Alamat lengkap','Tanggal dan jam'],'Pesan lewat WhatsApp'],
+['kasir','Kasir Urusaja','#a23b2a','Kasir untuk warung dan toko kecil','Catat penjualan, hitung kembalian, dan pantau hasil hari ini.',['Tunai, QRIS, dan transfer','Diskon, struk, riwayat, laporan harian','Data tersimpan di perangkat yang dipakai'],['Penjualan hari ini','Tambah produk','Metode bayar'],'Bayar'],
+['loundry','Wangi Laundry','#0b6e78','Order laundry kiloan dan satuan','Pelanggan susun pesanan cucian sendiri, termasuk jemput antar.',['Reguler atau express','Kiloan dan barang satuan','Perkiraan total sebelum pesan'],['Berat cucian','Kecepatan','Jemput dan antar'],'Pesan lewat WhatsApp'],
+['arisan','Arisan Urusaja','#b0176b','Catatan arisan keluarga, teman, atau RT','Iuran dan giliran pemenang tercatat rapi.',['Tandai yang sudah bayar','Kocok pemenang dari yang belum menang','Pengingat dan pengumuman via WhatsApp'],['Hadiah putaran ini','Daftar anggota','Riwayat pemenang'],'Kocok pemenang'],
+['gaspol','Gaspol','#1e3a75','Kurir, jastip, dan antar jemput','Untuk layanan antar di kota kecil, dengan estimasi ongkos.',['Tiga jenis layanan','Ongkos dihitung dari perkiraan jarak','Pesanan masuk ke WhatsApp'],['Mau pesan apa?','Perkiraan jarak','Data pemesan'],'Pesan lewat WhatsApp'],
+['babershop','Potong Rapi','#8f1d2c','Booking untuk barbershop','Pelanggan pesan jadwal potong dulu, tinggal datang.',['Pilih layanan dan barber','Pilih tanggal dan jam','Booking dikirim ke WhatsApp'],['Pilih layanan','Pilih barber','Tanggal dan jam'],'Booking lewat WhatsApp'],
+['kedaikopi','Kopi Pojokan','#6b3f23','Pesan menu untuk kedai kopi','Pelanggan pesan dari meja atau dari rumah.',['Menu kopi, non-kopi, dan makanan','Makan di tempat atau ambil sendiri','Pesanan dikirim ke WhatsApp'],['Kopi','Non-kopi','Makanan'],'Kirim ke WhatsApp']];
+const $=i=>document.getElementById(i);
+function show(n){
+const [slug,name,c,title,desc,feat,rows,cta]=apps[n];
+document.documentElement.style.setProperty('--c',c);
+$('name').textContent=title;
+$('desc').textContent=desc;
+$('feat').innerHTML=feat.map(f=>'<li>'+f+'</li>').join('');
+$('demo').href='https://urusaja.github.io/'+slug+'/';
+$('ask').href=wa('Halo, saya tertarik dengan aplikasi '+name+'.');
+$('phone').innerHTML='<b>'+name+'</b>'+rows.map(r=>'<div>'+r+'<i>›</i></div>').join('')+'<span>'+cta+'</span>';
+[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==n));
+}
+apps.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a[1];b.onclick=()=>show(i);$('tabs').append(b)});
+$('custom').href=wa('Halo, saya mau dibuatkan web app untuk usaha saya.');
+show(0);
+</script>
+</body>
+</html>
