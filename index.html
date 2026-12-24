@@ -6,6 +6,7 @@
 <title>Urusaja, web app untuk usaha kecil</title>
 <meta name="claude:search" content="Portofolio Urusaja berisi sepuluh web app untuk usaha kecil dan komunitas: order jasa bersih rumah, kasir, laundry, arisan, kurir, barbershop, kedai kopi, keuangan, kas dusun, dan kasir es teh. Pengunjung memilih aplikasi, melihat pratinjau, mencoba demo, lalu bertanya lewat WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2213%22%20fill%3D%22%23f5b82e%22/%3E%3Cpath%20d%3D%22M13%2013v13a10%2010%200%200%200%2020%200V13%22%20fill%3D%22none%22%20stroke%3D%22%2314213d%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M26%2017l7-7%207%207%22%20fill%3D%22none%22%20stroke%3D%22%2314213d%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mute:#52607a;--line:#d5ddeb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1729;--card:#19243b;--ink:#eef2fa;--mute:#a7b3cb;--line:#2e3c5a}}
@@ -49,13 +50,76 @@ h2{font-size:1.35rem;margin-top:40px}
 .phone{max-width:260px}
 .end{margin-top:40px;padding:22px 18px;border-radius:18px}
 }
+.hero{background:#14213d;color:#fff;border-radius:0 0 32px 32px;overflow:hidden}
+.awning{height:44px;background:repeating-linear-gradient(90deg,#f5b82e 0 40px,#fff6df 40px 80px);-webkit-mask:radial-gradient(20px at 20px 24px,#000 98%,#0000) 0 100%/40px 44px repeat-x,linear-gradient(#000 0 0) top/100% 24px no-repeat;mask:radial-gradient(20px at 20px 24px,#000 98%,#0000) 0 100%/40px 44px repeat-x,linear-gradient(#000 0 0) top/100% 24px no-repeat}
+.wrap{max-width:1000px;margin:auto;padding:28px 20px 48px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}
+.brand{font-size:1.25rem;font-weight:800;color:#f5b82e}
+.hero h1{margin-top:14px}
+.hero p{color:#c9d3ea;margin-bottom:24px}
+.hero .btn.solid{background:#f5b82e;border-color:#f5b82e;color:#14213d}
+.notes{list-style:none;padding:0;display:grid;gap:14px}
+.notes li{background:#fff;color:#14213d;border-radius:16px;padding:14px 16px;border-left:8px solid var(--n);font-size:.9rem;animation:masuk .5s both}
+.notes b{display:block;color:var(--n)}
+.notes li:nth-child(2){margin-left:24px;animation-delay:.25s}
+.notes li:nth-child(3){animation-delay:.5s}
+@keyframes masuk{from{opacity:0;transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.notes li{animation:none}}
+@media(max-width:700px){
+.wrap{grid-template-columns:minmax(0,1fr);padding:20px 16px 28px;gap:18px}
+.hero{border-radius:0 0 22px 22px}
+}
+@media(max-width:700px){
+.awning{height:32px;-webkit-mask-position:0 100%,top;mask-position:0 100%,top;-webkit-mask-size:40px 32px,100% 12px;mask-size:40px 32px,100% 12px}
+.hero h1{font-size:clamp(1.8rem,8.5vw,2.3rem);margin:10px 0}
+.hero p{margin-bottom:18px;font-size:.95rem}
+.hero .btn{margin:0 0 10px;padding:13px 16px}
+.hero .btn:last-child{margin-bottom:0}
+.notes{display:none}
+main{padding:0 16px 32px}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 12px;scroll-margin-top:12px}
+.tabs button{min-height:46px;padding:6px 4px;font-size:.85rem}
+.tabs button:last-child:nth-child(3n+1){grid-column:1/-1}
+.stage{padding:20px 16px;gap:18px}
+.stage ul{margin:12px 0 18px}
+.stage .btn:last-child{margin-bottom:0}
+.phone{max-width:100%;border-width:5px;border-radius:22px}
+h2{margin-top:36px}
+ol{list-style-position:outside;padding-left:20px}
+ol li{padding:12px 0 12px 4px}
+.end .btn{display:block;text-align:center;margin:16px 0 0}
+}
+.hero .points{list-style:none;padding:0;margin-top:18px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.88rem;font-weight:600}
+.points li::before{content:"✓ ";color:#f5b82e}
+.chat{margin:0;background:#e9e1d6;color:#14213d;border-radius:22px;padding:18px;display:grid;gap:10px;font-size:.9rem;transform:rotate(2deg)}
+.chat figcaption{font-weight:800;font-size:.8rem;color:#52607a}
+.chat div{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px;justify-self:start}
+.chat .reply{background:#d5f5c6;border-radius:16px 4px 16px 16px;justify-self:end}
+@media(max-width:700px){.chat{transform:none;padding:14px;font-size:.85rem;border-radius:16px}.hero .points{margin-top:14px;font-size:.8rem;gap:2px 14px}}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.5rem;color:#fff}
+.logo{width:44px;height:44px;flex:none}
+.brand span{font-size:1.85rem;letter-spacing:-.04em;line-height:1}
+.brand em{font-style:normal;color:#f5b82e}
 </style>
 </head>
 <body>
+<header class="hero">
+<div class="awning" aria-hidden="true"></div>
+<div class="wrap">
+<div class="copy">
+<strong class="brand" aria-label="Urusaja"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#f5b82e"/><path d="M13 13v13a10 10 0 0 0 20 0V13" fill="none" stroke="#14213d" stroke-width="7" stroke-linecap="round"/><path d="M26 17l7-7 7 7" fill="none" stroke="#14213d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span aria-hidden="true">urus<em>aja</em></span></strong>
+<h1>Pesanan masuk rapi, usaha makin gampang diurus.</h1>
+<p>Web app atas nama usahamu untuk terima pesanan dan catat penjualan. Cukup bagikan link, pelanggan tidak perlu pasang aplikasi.</p>
+<a class="btn solid" href="#tabs">Coba demo sekarang</a><a class="btn" id="heroAsk" target="_blank" rel="noopener">Minta versi usahaku</a>
+<ul class="points"><li>10 contoh siap dicoba</li><li>Nyaman dibuka di HP</li><li>Disesuaikan dengan usahamu</li></ul>
+</div>
+<figure class="chat">
+<figcaption>Contoh pesanan di WhatsApp</figcaption>
+<div>Halo, saya mau pesan laundry.<br>Kiloan 4 kg, express.<br>Tolong dijemput sore ini ya.</div>
+<div class="reply">Siap, Kak. Kami jemput sore ini.</div>
+</figure>
+</div>
+</header>
 <main>
-<strong>Urusaja</strong>
-<h1>Urusan usaha, urus aja dari HP.</h1>
-<p>Web app ringan untuk jasa lokal, warung, dan komunitas. Dibuka lewat link, tanpa perlu pasang aplikasi. Pilih yang cocok dan coba langsung.</p>
 <div class="tabs" id="tabs" role="group" aria-label="Pilih aplikasi"></div>
 <section class="stage" id="stage" aria-live="polite">
 <div><h3 id="name"></h3><p id="desc"></p><ul id="feat"></ul>
@@ -102,6 +166,7 @@ $('phone').innerHTML='<b>'+name+'</b>'+rows.map(r=>'<div>'+r+'<i>›</i></div>')
 [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==n));
 }
 apps.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a[1];b.onclick=()=>show(i);$('tabs').append(b)});
+$('heroAsk').href=wa('Halo, saya mau tanya soal web app Urusaja.');
 $('custom').href=wa('Halo, saya mau dibuatkan web app untuk usaha saya.');
 show(0);
 </script>
